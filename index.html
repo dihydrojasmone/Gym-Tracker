@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>IRON LOG</title>
+        <link rel="manifest" href="manifest.json" />
+        <meta name="theme-color" content="#0a0a0a" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta
+            name="apple-mobile-web-app-status-bar-style"
+            content="black-translucent"
+        />
+        <meta name="apple-mobile-web-app-title" content="IRONLOG" />
+        <link rel="apple-touch-icon" href="icons/icon-192.png" />
+        <link rel="stylesheet" href="style.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Bebas+Neue&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <header>
+            <div class="brand">
+                <h1>IRON<span class="accent">LOG</span></h1>
+                <p class="tagline">DISCIPLINE IS FREEDOM. NO EXCUSES.</p>
+            </div>
+            <nav id="main-nav">
+                <button class="nav-btn active" data-view="session">
+                    SESSION
+                </button>
+                <button class="nav-btn" data-view="program">PROGRAM</button>
+                <button class="nav-btn" data-view="history">HISTORY</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- SESSION VIEW -->
+            <section id="view-session" class="view active">
+                <div class="day-selector">
+                    <button class="day-btn" data-day="0">MON</button>
+                    <button class="day-btn" data-day="1">TUE</button>
+                    <button class="day-btn" data-day="2">WED</button>
+                    <button class="day-btn" data-day="3">THU</button>
+                    <button class="day-btn" data-day="4">FRI</button>
+                    <button class="day-btn" data-day="5">SAT</button>
+                    <button class="day-btn" data-day="6">SUN</button>
+                </div>
+                <div id="session-label" class="section-label"></div>
+                <div id="session-exercises"></div>
+                <button id="save-session" class="primary-btn hidden">
+                    LOCK IT IN
+                </button>
+                <div id="session-empty" class="empty-state hidden">
+                    <p>REST DAY OR NO PROGRAM SET.</p>
+                    <p class="sub">
+                        Hit <span class="accent">PROGRAM</span> to build your
+                        split.
+                    </p>
+                </div>
+            </section>
+
+            <!-- PROGRAM VIEW -->
+            <section id="view-program" class="view">
+                <div class="day-selector">
+                    <button class="day-btn" data-day="0">MON</button>
+                    <button class="day-btn" data-day="1">TUE</button>
+                    <button class="day-btn" data-day="2">WED</button>
+                    <button class="day-btn" data-day="3">THU</button>
+                    <button class="day-btn" data-day="4">FRI</button>
+                    <button class="day-btn" data-day="5">SAT</button>
+                    <button class="day-btn" data-day="6">SUN</button>
+                </div>
+                <div class="program-header">
+                    <input
+                        type="text"
+                        id="day-label-input"
+                        class="brutal-input"
+                        placeholder="E.G. CHEST / TRICEPS"
+                    />
+                </div>
+                <div id="program-exercises"></div>
+                <div class="add-exercise-row">
+                    <input
+                        type="text"
+                        id="new-exercise-name"
+                        class="brutal-input"
+                        placeholder="EXERCISE NAME"
+                    />
+                    <input
+                        type="number"
+                        id="new-exercise-sets"
+                        class="brutal-input small"
+                        placeholder="SETS"
+                        min="1"
+                        max="20"
+                        value="3"
+                    />
+                    <button id="add-exercise-btn" class="accent-btn">
+                        + ADD
+                    </button>
+                </div>
+                <button id="save-program" class="primary-btn">
+                    SAVE PROGRAM
+                </button>
+            </section>
+
+            <!-- HISTORY VIEW -->
+            <section id="view-history" class="view">
+                <div class="history-controls">
+                    <button id="history-prev" class="nav-arrow">&larr;</button>
+                    <span id="history-week-label" class="week-label"></span>
+                    <button id="history-next" class="nav-arrow">&rarr;</button>
+                </div>
+                <div class="day-selector">
+                    <button class="day-btn" data-day="0">MON</button>
+                    <button class="day-btn" data-day="1">TUE</button>
+                    <button class="day-btn" data-day="2">WED</button>
+                    <button class="day-btn" data-day="3">THU</button>
+                    <button class="day-btn" data-day="4">FRI</button>
+                    <button class="day-btn" data-day="5">SAT</button>
+                    <button class="day-btn" data-day="6">SUN</button>
+                </div>
+                <div id="history-log"></div>
+                <div id="history-empty" class="empty-state hidden">
+                    <p>NOTHING LOGGED THIS DAY.</p>
+                    <p class="sub">Get after it.</p>
+                </div>
+            </section>
+        </main>
+
+        <div id="toast" class="toast hidden"></div>
+
+        <script src="app.js"></script>
+        <script>
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker.register("./sw.js");
+            }
+        </script>
+    </body>
+</html>

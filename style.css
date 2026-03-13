@@ -1,0 +1,558 @@
+/* ========================================
+   IRON LOG — Brutalist Gym Tracker
+   ======================================== */
+
+:root {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-2: #1c1c1c;
+  --border: #2a2a2a;
+  --text: #e8e8e8;
+  --text-muted: #666;
+  --accent: #ff2d2d;
+  --accent-glow: rgba(255, 45, 45, 0.15);
+  --neon: #cdff00;
+  --neon-glow: rgba(205, 255, 0, 0.1);
+  --white: #ffffff;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* HEADER */
+header {
+  padding: 1.5rem 1.25rem 0;
+  border-bottom: 2px solid var(--border);
+}
+
+.brand h1 {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--white);
+}
+
+.brand .accent {
+  color: var(--accent);
+}
+
+.tagline {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+nav {
+  display: flex;
+  gap: 0;
+  margin-top: 1.25rem;
+}
+
+.nav-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  padding: 0.75rem 0;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.nav-btn:hover {
+  color: var(--text);
+}
+
+.nav-btn.active {
+  color: var(--white);
+}
+
+.nav-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent);
+}
+
+/* MAIN */
+main {
+  padding: 1.25rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+/* DAY SELECTOR */
+.day-selector {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.day-btn {
+  flex: 1;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  padding: 0.55rem 0;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.day-btn:hover {
+  border-color: var(--text-muted);
+  color: var(--text);
+}
+
+.day-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+  font-weight: 700;
+}
+
+.day-btn.has-data {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* SECTION LABEL */
+.section-label {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+  color: var(--neon);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+/* EXERCISE CARD */
+.exercise-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+  position: relative;
+}
+
+.exercise-card .exercise-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  color: var(--white);
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+}
+
+.exercise-card .previous-best {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.exercise-card .previous-best span {
+  color: var(--neon);
+}
+
+.sets-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.set-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.set-label {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  width: 2rem;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+.set-row input {
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.5rem 0.6rem;
+  width: 5rem;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.set-row input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.set-row input:focus {
+  border-color: var(--accent);
+}
+
+.set-row .unit {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  width: 2rem;
+}
+
+.set-row .x-sep {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+/* PROGRAM VIEW */
+.program-header {
+  margin-bottom: 1rem;
+}
+
+.brutal-input {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.7rem 0.9rem;
+  width: 100%;
+  outline: none;
+  text-transform: uppercase;
+  transition: border-color 0.2s;
+}
+
+.brutal-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.brutal-input:focus {
+  border-color: var(--accent);
+}
+
+.brutal-input.small {
+  width: 5rem;
+  text-align: center;
+}
+
+.add-exercise-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  align-items: stretch;
+}
+
+.add-exercise-row .brutal-input:first-child {
+  flex: 1;
+}
+
+.accent-btn {
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.accent-btn:hover {
+  background: #e62626;
+}
+
+.primary-btn {
+  background: var(--neon);
+  border: none;
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.12em;
+  padding: 0.9rem 2rem;
+  width: 100%;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: all 0.15s;
+}
+
+.primary-btn:hover {
+  background: #d4e600;
+}
+
+.primary-btn:active {
+  transform: scale(0.98);
+}
+
+/* PROGRAM EXERCISE ITEM */
+.program-exercise-item {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.program-exercise-item .ex-info {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.program-exercise-item .ex-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.program-exercise-item .ex-sets {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.delete-btn {
+  background: transparent;
+  border: 2px solid var(--border);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  transition: all 0.15s;
+}
+
+.delete-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+
+/* HISTORY */
+.history-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.week-label {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  min-width: 12rem;
+  text-align: center;
+}
+
+.nav-arrow {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  color: var(--text);
+  font-size: 1.2rem;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.nav-arrow:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* HISTORY LOG CARD */
+.history-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.history-card .exercise-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.history-sets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.history-set {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.03em;
+}
+
+.history-set .set-num {
+  color: var(--text-muted);
+  margin-right: 0.3rem;
+}
+
+.history-set .weight-val {
+  color: var(--neon);
+}
+
+/* EMPTY STATE */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.empty-state p {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.empty-state .sub {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  margin-top: 0.5rem;
+}
+
+.empty-state .sub .accent {
+  color: var(--accent);
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(1rem);
+  background: var(--neon);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  padding: 0.7rem 1.8rem;
+  opacity: 0;
+  transition: all 0.3s;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* UTILITY */
+.hidden {
+  display: none !important;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+
+/* MOBILE TWEAKS */
+@media (max-width: 480px) {
+  .brand h1 {
+    font-size: 2.4rem;
+  }
+
+  .day-btn {
+    font-size: 0.72rem;
+    padding: 0.45rem 0;
+  }
+
+  .set-row input {
+    width: 4rem;
+    padding: 0.4rem;
+  }
+
+  .add-exercise-row {
+    flex-wrap: wrap;
+  }
+
+  .add-exercise-row .brutal-input.small {
+    width: 4rem;
+  }
+}
